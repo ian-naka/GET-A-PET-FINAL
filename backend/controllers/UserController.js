@@ -1,5 +1,7 @@
 const User = require('../models/User')
 
+const bcrypt = require('bcryptjs')
+
 module.exports = class UserController{
     static async register(req,res){
         const {name, email, phone, password, confirmpassword } = req.body || {}
@@ -29,6 +31,20 @@ module.exports = class UserController{
         if(UserExists){
             res.status(422).json({message: 'Esse e-mail já está cadastrado. Por favor, utilize outro e-mail.'})
             return
+        }
+        const salt = await bcrypt.genSalt(12)
+        const passwordHash = await bcrypt.hash(password, salt)
+        const user = new User({
+            name: name,
+            email: email,
+            phone: phone,
+            password: passwordHash,
+        })
+        try {
+            const newUser = await user.save()
+            res.status(201).json({message: 'Usuário criado com sucesso', user: newUser})
+        } catch (error) {
+            res.status(422).json({message: error})
         }
     }
 }
