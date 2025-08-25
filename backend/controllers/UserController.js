@@ -14,18 +14,23 @@ module.exports = class UserController{
         }
         if(!email){
             res.status(422).json({message: 'O e-mail é obrigatório.'})
+            return
         }
         if(!phone){
             res.status(422).json({message: 'O telefone é obrigatório.'})
+            return
         }
         if(!password){
             res.status(422).json({message: 'A senha é obrigatória.'})
+            return
         }
         if(!confirmpassword){
             res.status(422).json({message: 'A confirmação de senha é obrigatória.'})
+            return
         }
         if(confirmpassword !== password){
             res.status(422).json({message: 'A senha e a confirmação de senha devem ser iguais.'})
+            return
         }
 
         const UserExists =  await User.findOne({email: email })
@@ -48,5 +53,29 @@ module.exports = class UserController{
         } catch (error) {
             res.status(422).json({message: error})
         }
+    }
+    static async login(req, res){
+        const {email, password} = req.body || { }
+
+        if(!email){
+            res.status(422).json({message: 'O e-mail é obrigatório'})
+            return
+        }
+        if(!password){
+            res.status(422).json({message: 'A senha é obrigatória'})
+            return
+        }
+        const user = await User.findOne({ email: email })
+        if(!user){
+            res.status(422).json({message: 'Não há usuário cadastrado com este e-mail'})
+            return
+        }
+
+        const checkPassword = await bcrypt.compare(password, user.password)
+        if(!checkPassword){
+            res.status(422).json({message: 'Senha incorreta!'})
+            return
+        }
+        await createUserToken(user, req, res)
     }
 }
