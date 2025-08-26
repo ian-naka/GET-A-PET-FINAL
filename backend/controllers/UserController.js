@@ -121,38 +121,53 @@ module.exports = class UserController{
         let image = ''
 
         if(!name){
-            res.status(422).json({message: 'O nome é obrigatório'})
+            res.status(422).json({message: 'O nome é obrigatório.'})
             return
         }
+        user.name = name
 
         if(!email){
-            res.status(422).json({message: 'O e-mail é obrigatório'})
+            res.status(422).json({message: 'O e-mail é obrigatório.'})
             return
         }
-
+        
         const UserExists = await User.findOne({email: email})
         if(user.email !== email && UserExists){
             res.status(422).json({
-                message: 'Por favor, utiliza outro e-mail'
+                message: 'Por favor, utiliza outro e-mail.'
             })
             return
         }
         user.email = email
 
         if(!phone){
-            res.status(422).json({message: 'O número de telefone é obrigatório'})
+            res.status(422).json({message: 'O número de telefone é obrigatório.'})
             return
         }
-        if(!password){
-            res.status(422).json({message: 'A senha é obrigatória'})
-            return
-        }
-        if(!confirmpassword){
-            res.status(422).json({message: 'A confirmação de senha é obrigatória'})
-            return
-        }
+        user.phone = phone
 
-        
+        if(password != confirmpassword){
+            res.status(422).json({message: 'A senhas não conferem.'})
+            return
+        } else if(password === confirmpassword && password != null){
+            const salt =  await bcrypt.genSalt(12)
+            const passwordHash = await bcrypt.hash(password, salt)
+
+            user.password = passwordHash
+        }
+       
+        try {
+            
+            const UpdateUser = await User.findOneAndUpdate(
+                {_id: user._id},
+                {$set: user},
+                {new: true}
+            )
+            res.status(200).json({message: 'Usuário atualizado com sucesso!', })
+        } catch (err) {
+            res.status(500).json({message: err})
+            return
+        }
         
     }
 }
