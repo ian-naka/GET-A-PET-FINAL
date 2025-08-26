@@ -5,6 +5,7 @@ const jwt = require('jsonwebtoken')
 
 const createUserToken = require('../helpers/create-user-token')
 const getToken = require('../helpers/get-token')
+const getUserByToken = require('../helpers/get-user-by-token')
 
 module.exports = class UserController{
     static async register(req,res){
@@ -110,9 +111,48 @@ module.exports = class UserController{
     }
 
     static async editUser(req, res){
-        res.status(200).json({
-            message: 'Deu certo o update!'
-        })
-        return
+        
+        const id = req.params.id
+
+        const token = getToken(req)
+        const user = await getUserByToken(token)
+          
+        const {name, email, phone, password, confirmpassword} = req.body
+        let image = ''
+
+        if(!name){
+            res.status(422).json({message: 'O nome é obrigatório'})
+            return
+        }
+
+        if(!email){
+            res.status(422).json({message: 'O e-mail é obrigatório'})
+            return
+        }
+
+        const UserExists = await User.findOne({email: email})
+        if(user.email !== email && UserExists){
+            res.status(422).json({
+                message: 'Por favor, utiliza outro e-mail'
+            })
+            return
+        }
+        user.email = email
+
+        if(!phone){
+            res.status(422).json({message: 'O número de telefone é obrigatório'})
+            return
+        }
+        if(!password){
+            res.status(422).json({message: 'A senha é obrigatória'})
+            return
+        }
+        if(!confirmpassword){
+            res.status(422).json({message: 'A confirmação de senha é obrigatória'})
+            return
+        }
+
+        
+        
     }
 }
