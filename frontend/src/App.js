@@ -3,6 +3,7 @@ import Login from './components/pages/Auth/Login'
 import Register from './components/pages/Auth/Register'
 import Home from './components/pages/Home'
 import Container from './components/layouts/Container'
+import Message from './components/layouts/Message'
 
 import { UserProvider } from './context/UserContext'
 
@@ -13,6 +14,7 @@ function App() {
     <Router>
       <UserProvider>
       <Navbar/>
+        <Message/>
       <Container>
         <Routes>
         <Route path="/login" element={<Login />} />
