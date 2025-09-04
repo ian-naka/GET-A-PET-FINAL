@@ -4,12 +4,14 @@ import Register from './components/pages/Auth/Register'
 import Home from './components/pages/Home'
 import Container from './components/layouts/Container'
 
+import { UserProvider } from './context/UserContext'
 
 import Navbar from './components/layouts/Navbar'
 import Footer from './components/layouts/Footer'
 function App() {
   return (
     <Router>
+      <UserProvider>
       <Navbar/>
       <Container>
         <Routes>
@@ -19,6 +21,7 @@ function App() {
       </Routes>
       </Container>
       <Footer/>
+      </UserProvider>
     </Router>
   )
 }
