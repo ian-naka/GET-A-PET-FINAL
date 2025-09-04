@@ -1,11 +1,12 @@
 import Input from '../../form/Input'
-
+import { Link } from 'react-router-dom'
+import styles from '../../form/Form.module.css'
 function handleChange(e){
 
 }
 function Register(){
     return(
-        <section>
+        <section className={styles.form_container}>
             <h1>Registrar</h1>
             <form>
                 <Input 
@@ -45,6 +46,9 @@ function Register(){
                 />
                 <input type='submit' value="Cadastrar"/>
             </form>
+            <p>
+                Já tem conta? <Link to="/login">Clique aqui.</Link>
+            </p>
         </section>
     )
 }

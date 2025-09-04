@@ -1,7 +1,7 @@
 import styles from './Input.module.css'
 function input({type, text, name, placeholder, handleOnChange, value, multiple}){
     return(
-        <div>
+        <div className={styles.form_control}>
             <label htmlFor={name}>{text}:</label>
             <input 
             type={type} 
