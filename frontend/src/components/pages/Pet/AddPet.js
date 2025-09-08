@@ -3,7 +3,7 @@ import api from '../../../utils/api'
 
 
 import {useState} from 'react'
-import {useHistory} from 'reat-router-dom'
+import {useHistory} from 'react-router-dom'
 
 import useFlashMessage from '../../../hooks/useFlashMessage'
 
