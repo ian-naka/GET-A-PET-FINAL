@@ -11,6 +11,7 @@ import { UserProvider } from './context/UserContext'
 import Navbar from './components/layouts/Navbar'
 import Footer from './components/layouts/Footer'
 import MyPets from './components/pages/Pet/MyPets'
+import AddPet from './components/pages/Pet/AddPet'
 function App() {
   return (
     <Router>
@@ -23,6 +24,7 @@ function App() {
         <Route path="/register" element={<Register />} />
          <Route path="/user/profile" element={<Profile />} />
          <Route path="/pet/mypets" element={<MyPets />} />
+         <Route path="/pet/add" element={<AddPet />} />
         <Route path="/" element={<Home />} />
       </Routes>
       </Container>
