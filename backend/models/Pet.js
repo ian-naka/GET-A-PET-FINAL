@@ -16,6 +16,10 @@ const Pet = mongoose.model(
             type: Number,
             required: true,
         },
+         color: { 
+            type: String,
+            required: true,
+        },
         images: {
             type: Array,
             required: true,
