@@ -17,15 +17,15 @@ function PetForm({handleSubmit, petData, btnText}){
         setPet({...pet, [e.target.name]: e.target.value})
     }
     function handleColor(e){
-        setPet({...pet, color: e.target.options[e.target.selectIndex].text})
+        setPet({...pet, color: e.target.options[e.target.selectedIndex].text})
     }
     function submit(e){
         e.preventDefault()
-        //handleSubmit(pet)
+        handleSubmit(pet)
     }
 
     return <form onSubmit={submit} className={formStyles.form_container}>
-        <div className={formStyles.preview_pet_images}>
+        <div className={formStyles.preview}>
             {preview.length > 0 
                 ? preview.map((image, index) =>(
                     <img src={URL.createObjectURL(image)} alt={pet.name} key={`${pet.name}+${index}`}></img>
