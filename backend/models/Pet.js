@@ -25,7 +25,7 @@ const Pet = mongoose.model(
             required: true,
         },
         available: {
-            type: String,
+            type: Boolean,
             required: true,
         },
         user: Object,
