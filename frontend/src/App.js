@@ -12,6 +12,8 @@ import Navbar from './components/layouts/Navbar'
 import Footer from './components/layouts/Footer'
 import MyPets from './components/pages/Pet/MyPets'
 import AddPet from './components/pages/Pet/AddPet'
+import EditPet from './components/pages/Pet/EditPet'
+
 function App() {
   return (
     <Router>
@@ -25,6 +27,7 @@ function App() {
          <Route path="/user/profile" element={<Profile />} />
          <Route path="/pet/mypets" element={<MyPets />} />
          <Route path="/pet/add" element={<AddPet />} />
+          <Route path="/pet/edit/:id" element={<EditPet />} />
         <Route path="/" element={<Home />} />
       </Routes>
       </Container>
