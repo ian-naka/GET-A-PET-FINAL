@@ -204,7 +204,7 @@ module.exports = class PetController{
         }
 
         await Pet.findByIdAndUpdate(id, pet)
-        res.status(200).json({message: `A visita foi agendada com sucesso, entre em contato com ${pet.user.name}`})
+        res.status(200).json({message: `A visita foi agendada com sucesso, entre em contato com ${pet.user.name} pelo telefone ${pet.user.phone}`})
     }
     static async concludeAdoption(req, res){
 
